@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxime Guillemont – Photographe nature</title>
+<meta name="description" content="Portfolio de photographie animalière et nature.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="index.html">Maxime Guillemont</a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html#photos">Galerie</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Des champs aux bois, de combes en crêtes.</h1>
+    </div>
+
+    <div id="photos" class="gallery">
+      <button type="button" aria-label="Agrandir : Tête de chamois émergeant de la neige"><img src="photos/03.jpg" alt="Tête de chamois émergeant de la neige" width="2000" height="1333" loading="lazy"></button>
+      <button type="button" aria-label="Agrandir : Renard traversant un champ enneigé"><img src="photos/04.jpg" alt="Renard traversant un champ enneigé" width="2000" height="1333" loading="lazy"></button>
+      <button type="button" aria-label="Agrandir : Cerf en pleine période du brame"><img src="photos/06.jpg" alt="Cerf en pleine période du brame" width="2000" height="1333" loading="lazy"></button>
+      <button type="button" aria-label="Agrandir : Hêtraie dans la brume"><img src="photos/12.jpg" alt="Hêtraie dans la brume" width="2000" height="1333" loading="lazy"></button>
+      <button type="button" aria-label="Agrandir : Pic noir en silhouette sur un tronc"><img src="photos/08.jpg" alt="Pic noir en silhouette sur un tronc" width="2000" height="1333" loading="lazy"></button>
+      <button type="button" aria-label="Agrandir : Cerf brâmant en silhouette au crépuscule"><img src="photos/07.jpg" alt="Cerf brâmant en silhouette au crépuscule" width="2000" height="1333" loading="lazy"></button>
+      <button type="button" aria-label="Agrandir : Cerf dans la brume bleutée"><img src="photos/05.jpg" alt="Cerf dans la brume bleutée" width="2000" height="1333" loading="lazy"></button>
+      <button type="button" aria-label="Agrandir : Sapins dans une tempête de neige"><img src="photos/11.jpg" alt="Sapins dans une tempête de neige" width="2000" height="1333" loading="lazy"></button>
+      <button type="button" aria-label="Agrandir : Sapins dans la brume"><img src="photos/09.jpg" alt="Sapins dans la brume" width="2000" height="1333" loading="lazy"></button>
+      <button type="button" aria-label="Agrandir : Chamois au-dessus d’une mer de nuages"><img src="photos/10.jpg" alt="Chamois au-dessus d’une mer de nuages" width="2000" height="1333" loading="lazy"></button>
+      <button type="button" aria-label="Agrandir : Papillon en silhouette devant le soleil"><img src="photos/02.jpg" alt="Papillon en silhouette devant le soleil" width="2000" height="1333" loading="lazy"></button>
+      <button type="button" aria-label="Agrandir : Chamois en contre-jour devant un soleil levant"><img src="photos/01.jpg" alt="Chamois en contre-jour devant un soleil levant" width="2000" height="1333" loading="lazy"></button>
+    </div>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <p>Pour un tirage, une commande ou une collaboration, écrivez-moi.</p>
+      <a class="mail" href="mailto:maximeguillemont.photographie@gmail.com">maximeguillemont.photographie@gmail.com</a>
+      <div class="links">
+        <a href="https://www.instagram.com/maxime.guillemont/" rel="noopener">Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Maxime Guillemont. Toutes les photos sont protégées par le droit d’auteur.</footer>
+</div>
+
+<dialog id="viewer" aria-label="Photo en grand">
+  <button class="close" id="close">Fermer</button>
+  <div class="box" id="box"></div>
+</dialog>
+
+<script>
+  const viewer = document.getElementById("viewer");
+  const box = document.getElementById("box");
+
+  document.querySelectorAll(".gallery button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const img = btn.querySelector("img").cloneNode();
+      img.removeAttribute("loading");
+      img.style.aspectRatio = "auto";
+      img.style.objectFit = "contain";
+      box.replaceChildren(img);
+      viewer.showModal();
+    });
+  });
+
+  viewer.addEventListener("click", () => viewer.close());
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

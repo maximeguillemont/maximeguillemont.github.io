@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos – Maxime Guillemont</title>
+<meta name="description" content="À propos de Maxime Guillemont, photographe nature.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="index.html">Maxime Guillemont</a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html#photos">Galerie</a>
+      <a href="a-propos.html" aria-current="page">À propos</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="about">
+    <div class="portrait">
+      <img src="photos/a-propos.jpg" alt="Maxime en silhouette face aux montagnes au crépuscule" width="2000" height="1333" onerror="this.remove()">
+    </div>
+    <div>
+      <h1>À propos</h1>
+      <p>Je m’appelle Maxime, j’ai 20 ans et j’aime figer la beauté du sauvage. À défaut de savoir dessiner, je photographie.</p>
+    </div>
+  </main>
+
+  <footer>© <span id="year"></span> Maxime Guillemont. Toutes les photos sont protégées par le droit d’auteur.</footer>
+</div>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+:root {
+  --bg: #ffffff;
+  --ink: #1b1d1b;
+  --muted: #727772;
+  --line: #e4e6e3;
+  --accent: #4c6a47;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #131513; --ink: #ecefeb; --muted: #8d938c; --line: #262a26; --accent: #9cbc94; }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 4px; }
+a:hover { text-decoration-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 3rem); }
+
+header { display: flex; justify-content: space-between; align-items: baseline; padding: 2rem 0; }
+.logo { font: 400 1.35rem/1 Georgia, "Times New Roman", serif; text-decoration: none; }
+nav { display: flex; gap: 1.75rem; font-size: .9rem; color: var(--muted); }
+nav a { text-decoration: none; }
+nav a:hover { color: var(--ink); }
+
+.intro { padding: clamp(3rem, 9vw, 6.5rem) 0 clamp(2.5rem, 6vw, 4.5rem); }
+.intro h1 { font: 400 clamp(1.6rem, 3.6vw, 2.6rem)/1.2 Georgia, "Times New Roman", serif; max-width: 26ch; letter-spacing: -.005em; }
+.intro p { margin-top: 1.75rem; color: var(--muted); max-width: 42ch; }
+
+/* Galerie : 2 colonnes, photos associées par deux */
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.5rem, 1.5vw, 1.25rem); }
+.gallery button { display: block; width: 100%; padding: 0; border: 0; background: var(--line); cursor: zoom-in; }
+.gallery img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+
+section { padding: clamp(4rem, 10vw, 8rem) 0 0; }
+h2 { font: 400 clamp(1.8rem, 4vw, 2.6rem)/1.15 var(--serif); margin-bottom: 1.5rem; }
+nav a[aria-current="page"] { color: var(--ink); }
+
+/* Page « À propos » */
+.about { padding-top: clamp(2rem, 6vw, 4rem); }
+.portrait { aspect-ratio: 3 / 2; background: var(--line); overflow: hidden; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.about h1 { font: 400 clamp(2rem, 4vw, 3rem)/1.15 var(--serif); margin: clamp(2rem, 5vw, 3.5rem) 0 1.25rem; }
+.about p { max-width: 46ch; }
+.about p + p { margin-top: 1rem; }
+.contact p { max-width: 46ch; color: var(--muted); }
+.contact .mail { display: inline-block; margin-top: 1.25rem; font: 400 clamp(1.4rem, 3.5vw, 2rem)/1.2 var(--serif); }
+.links { margin-top: 1.25rem; display: flex; gap: 1.5rem; font-size: .9rem; color: var(--muted); }
+
+footer { margin-top: clamp(5rem, 12vw, 9rem); padding: 2rem 0 3rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+
+/* Visionneuse */
+dialog { border: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100%; height: 100%; }
+dialog::backdrop { background: color-mix(in srgb, var(--bg) 94%, transparent); }
+.box { height: 100%; display: grid; place-items: center; padding: 3.5rem 1rem 2rem; text-align: center; cursor: zoom-out; }
+.box img, .box .ph { max-width: 100%; max-height: 78vh; width: auto; height: auto; }
+  .close { position: fixed; top: 1rem; right: 1.25rem; background: none; border: 0; color: var(--ink); font: 400 .9rem var(--sans); cursor: pointer; padding: .5rem; }
+
+@media (max-width: 720px) { nav { gap: 1.1rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
